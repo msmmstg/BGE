@@ -1,7 +1,11 @@
 import { defineConfig } from 'vite';
 
-// Relative base so the build works from any sub-path (e.g. GitHub Pages project sites).
+// The game entry lives in game/; the repo root is the GitHub Pages site (landing page),
+// so `npm run build` writes the playable build to play/ (committed, served at /play/).
+// Relative base keeps it working from any sub-path.
 export default defineConfig({
+  root: 'game',
+  publicDir: '../public',
   base: './',
-  build: { chunkSizeWarningLimit: 1500 },
+  build: { outDir: '../play', emptyOutDir: true, chunkSizeWarningLimit: 1500 },
 });
