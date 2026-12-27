@@ -31,7 +31,7 @@ async function boot() {
   const MAX_DT = 0.1;
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000, MAX_DT);
+    const dt = Math.max(0, Math.min((now - last) / 1000, MAX_DT));
     last = now;
     if (!game.state.paused) {
       game.state.time += dt;

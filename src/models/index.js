@@ -25,7 +25,7 @@ export class Models {
     this.species = Object.keys(SPECIES);
 
     this.dropMat = new THREE.MeshBasicMaterial({ vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
-    this.heldMat = new THREE.MeshBasicMaterial({ vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
+    this.heldMat = new THREE.MeshBasicMaterial({ vertexColors: true, alphaTest: 0.5, transparent: true, side: THREE.DoubleSide });
     this.solidMat = new THREE.MeshBasicMaterial({ vertexColors: true });
     this._arm = null;
     this._bindAtlas();
@@ -119,7 +119,7 @@ export class Models {
   get armMat() {
     if (!this._armMat) {
       const t = makeArmAssets().texture();
-      this._armMat = new THREE.MeshBasicMaterial({ map: t, vertexColors: true });
+      this._armMat = new THREE.MeshBasicMaterial({ map: t, vertexColors: true, transparent: true });
     }
     return this._armMat;
   }

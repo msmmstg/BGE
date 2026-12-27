@@ -214,7 +214,7 @@ export class Hud {
       L.push(`XYZ: ${f(p.x)} / ${f(p.y)} / ${f(p.z)}`);
       L.push(`Block: ${bx} ${by} ${bz}   Chunk: ${bx >> 4} ${bz >> 4}`);
       const yaw = g.player.yaw ?? 0;
-      const dirs = ['south', 'west', 'north', 'east'];
+      const dirs = ['north', 'west', 'south', 'east'];
       L.push(`Facing: ${dirs[Math.round(((yaw % (Math.PI * 2)) + Math.PI * 2) / (Math.PI / 2)) % 4]}  yaw ${f((yaw * 180) / Math.PI)} pitch ${f(((g.player.pitch ?? 0) * 180) / Math.PI)}`);
       try { L.push(`Biome: ${w?.getBiomeAt?.(bx, bz) ?? '?'}`); } catch (e) { L.push('Biome: ?'); }
       try { L.push(`Light: ${w?.getLight?.(bx, by, bz) ?? '?'}`); } catch (e) { L.push('Light: ?'); }

@@ -12,6 +12,16 @@ import { Simulation } from './sim.js';
 
 const BEDROCK = BLOCK.bedrock;
 
+// Software rasterisers (SwiftShader/llvmpipe) are fill-rate bound; default to a shorter view there.
+function isSoftwareGL(renderer) {
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    return /swiftshader|llvmpipe|software|softpipe/i.test(name);
+  } catch (e) { return false; }
+}
+
 export class World {
   constructor(game) {
     this.game = game;
@@ -21,6 +31,7 @@ export class World {
     this.renderDistance = RENDER_DISTANCE;
     const rd = Number(game.params?.get('rd') ?? game.params?.get('renderDistance'));
     if (rd >= 2) this.renderDistance = Math.min(16, rd | 0);
+    else if (isSoftwareGL(game.renderer)) this.renderDistance = Math.min(this.renderDistance, 3);
     this.group = new THREE.Group();
     this.group.name = 'world';
     game.scene.add(this.group);

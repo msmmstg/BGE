@@ -66,7 +66,7 @@ export class UI {
   // ---- settings
   loadSettings() {
     const g = this.game;
-    const s = { renderDistance: g.world?.renderDistance ?? 6, volume: g.audio?.volume ?? 0.7 };
+    const s = { renderDistance: g.world?.renderDistance ?? 6, volume: g.audio?.getVolume?.('master') ?? 0.7 };
     try { Object.assign(s, JSON.parse(localStorage.getItem(STORE_KEY) || '{}')); } catch (e) { /* ignore */ }
     return s;
   }
@@ -76,9 +76,7 @@ export class UI {
     this.settings[key] = value;
     if (key === 'renderDistance') world?.setRenderDistance?.(value);
     else if (key === 'volume') {
-      if (audio?.setMasterVolume) audio.setMasterVolume(value);
-      else if (audio?.setVolume) audio.setVolume(value);
-      else if (audio?.master?.gain) audio.master.gain.value = value;
+      audio?.setVolume?.('master', value);
     }
     if (save) { try { localStorage.setItem(STORE_KEY, JSON.stringify(this.settings)); } catch (e) { /* ignore */ } }
   }
