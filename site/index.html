@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlockCraft — an infinite voxel survival game in your browser</title>
+  <meta name="description" content="BlockCraft is a free voxel survival sandbox that runs in the browser: infinite procedural worlds, 16 biomes, caves, mobs, a 9×9 crafting grid and a day/night cycle." />
+  <meta property="og:title" content="BlockCraft" />
+  <meta property="og:description" content="An infinite voxel survival game that runs in your browser." />
+  <meta property="og:image" content="shots/day.png" />
+  <link rel="icon" href="play/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">BlockCraft</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#controls">Controls</a>
+      <a href="https://github.com/msmmstg/BGE">GitHub</a>
+      <a class="btn small" href="play/">Play</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Dig. Craft. Survive.</h1>
+        <p>An infinite world of 1 m blocks, generated as you explore. Runs entirely in your browser — no download, no install.</p>
+        <p class="cta">
+          <a class="btn" href="play/">Play now</a>
+          <a class="btn ghost" href="https://github.com/msmmstg/BGE">View source</a>
+        </p>
+        <p class="note">Desktop browser with WebGL and a mouse recommended.</p>
+      </div>
+      <img class="hero-img pixel" src="shots/day.png" alt="A grassy valley in BlockCraft during the day" />
+    </section>
+
+    <section id="features">
+      <h2>What's inside</h2>
+      <ul class="grid stats">
+        <li><b>∞</b><span>procedurally generated world</span></li>
+        <li><b>16</b><span>biomes</span></li>
+        <li><b>99</b><span>blocks</span></li>
+        <li><b>155</b><span>recipes</span></li>
+        <li><b>10</b><span>mob species</span></li>
+        <li><b>108</b><span>synthesized sounds</span></li>
+      </ul>
+      <div class="grid cards">
+        <article><h3>Infinite terrain</h3><p>Seeded worlds with plains, forests, taiga, deserts, jungles, swamps, mountains, oceans and more — plus caves, ore veins, lava lakes, six tree types and a field of flowers.</p></article>
+        <article><h3>Living world</h3><p>Water and lava flow, fire spreads over flammable blocks, sand and gravel fall, and TNT really goes boom. Day turns to night, with sun, moon, stars, clouds and rain.</p></article>
+        <article><h3>Mobs</h3><p>Pigs, sheep, cows and chickens are passive. Wolves and endermen stay neutral until provoked. Zombies, skeletons, creepers and spiders come out after dark.</p></article>
+        <article><h3>Survival</h3><p>Ten hearts of health and a hunger bar with saturation, regeneration and starvation. Watch out for drowning, falls, fire and lava.</p></article>
+        <article><h3>Inventory &amp; crafting</h3><p>50 slots — 40 main and 10 hotbar. Stacks hold 64, except ender pearls and snowballs at 16. Craft on a full <b>9×9</b> grid with shaped and shapeless recipes, and smelt in a furnace.</p></article>
+        <article><h3>Pixel-perfect</h3><p>Every texture is 16×16 pixels with no blur between them, and every sound — footsteps, attacks, oinks and baas, wind and cave drips — is synthesized in the browser.</p></article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>Screenshots</h2>
+      <div class="grid shots">
+        <figure><img class="pixel" src="shots/mobs.png" alt="Passive and hostile mobs" loading="lazy" /><figcaption>Ten mob species</figcaption></figure>
+        <figure><img class="pixel" src="shots/night.png" alt="The world at night" loading="lazy" /><figcaption>Night falls</figcaption></figure>
+        <figure><img class="pixel" src="shots/cave.png" alt="Inside a cave" loading="lazy" /><figcaption>Dark caves</figcaption></figure>
+        <figure><img class="pixel" src="shots/water.png" alt="Flowing water" loading="lazy" /><figcaption>Flowing water</figcaption></figure>
+        <figure class="wide"><img class="pixel" src="shots/crafting.png" alt="The 9×9 crafting grid" loading="lazy" /><figcaption>The 9×9 crafting grid</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="controls">
+      <h2>Controls</h2>
+      <table>
+        <tr><th>Click</th><td>Start / capture the mouse</td></tr>
+        <tr><th>W A S D · Space · Shift</th><td>Move · jump or swim up · sneak</td></tr>
+        <tr><th>Ctrl or double-tap W</th><td>Sprint</td></tr>
+        <tr><th>Left mouse (hold)</th><td>Mine blocks / attack</td></tr>
+        <tr><th>Right mouse</th><td>Place block / use item / eat</td></tr>
+        <tr><th>1–9, 0 or wheel</th><td>Select hotbar slot</td></tr>
+        <tr><th>E</th><td>Inventory and 9×9 crafting</td></tr>
+        <tr><th>Q</th><td>Drop item</td></tr>
+        <tr><th>F · F3</th><td>Toggle flight · debug overlay</td></tr>
+        <tr><th>Esc</th><td>Pause menu</td></tr>
+      </table>
+      <p class="cta center"><a class="btn" href="play/">Play now</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>BlockCraft is open source. <a href="https://github.com/msmmstg/BGE">github.com/msmmstg/BGE</a></p>
+  </footer>
+</body>
+</html>

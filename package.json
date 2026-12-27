@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "vite build",
+    "build:site": "node scripts/build-site.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 5173",
     "check:data": "node scripts/check-data.mjs",
     "test:smoke": "node tests/smoke.mjs"

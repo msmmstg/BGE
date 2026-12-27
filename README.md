@@ -9,6 +9,10 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
+## Website
+
+`site/` holds the landing page; `npm run build:site` builds it to `dist-site/` with the playable game at `/play/`. `.github/workflows/pages.yml` deploys it to GitHub Pages on pushes to `main` (enable it under Settings → Pages → Source: GitHub Actions).
+
 Other scripts: `npm run build` / `npm run preview` (production build), `npm run check:data` (registry sanity checks), `npm run test:smoke` (end-to-end test, see below).
 
 Query parameters: `?seed=123`, `?time=0.25`, `?rd=6` (render distance in chunks), `?debug` (F3 overlay), `?fly`, `?nostart` (skip the start screen). `window.__game` exposes the game object for debugging.
