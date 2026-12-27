@@ -11,7 +11,7 @@ npm run dev        # http://localhost:5173
 
 ## Website
 
-`site/` holds the landing page; `npm run build:site` builds it to `dist-site/` with the playable game at `/play/`. `.github/workflows/pages.yml` deploys it to GitHub Pages on pushes to `main` (enable it under Settings → Pages → Source: GitHub Actions).
+GitHub Pages serves the repo root: `index.html` is the landing page and `play/` is the committed production build of the game (entry source in `game/`). After changing game code, run `npm run build` and commit the updated `play/` folder.
 
 Other scripts: `npm run build` / `npm run preview` (production build), `npm run check:data` (registry sanity checks), `npm run test:smoke` (end-to-end test, see below).
 
